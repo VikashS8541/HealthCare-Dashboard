@@ -3,7 +3,7 @@ export const cssColor = (name, alpha) => (alpha === undefined ? `rgb(var(--color
 
 export const chartTooltipStyle = {
   background: 'rgb(var(--color-ink))',
-  color: '#fff',
+  color: 'rgb(var(--color-surface))',
   border: 0,
   borderRadius: 10,
   fontSize: 13,

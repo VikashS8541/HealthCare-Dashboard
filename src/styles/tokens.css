@@ -31,17 +31,53 @@
   --color-line: 226 232 237; /* borders, dividers */
   --color-track: 203 213 220; /* empty meter bars, chart grid */
 
-  /* Derived shades: do not edit, they follow the colours above */
-  --color-accent-strong: color-mix(in srgb, rgb(var(--color-accent)) 75%, black);
-  --color-accent-soft: color-mix(in srgb, rgb(var(--color-accent)) 12%, white);
-  --color-accent-tint: color-mix(in srgb, rgb(var(--color-accent)) 22%, white);
+  /* Shade mixed into "strong" (text) colours: black by day, white by night */
+  --tone-contrast: 0 0 0;
 
-  --color-success-strong: color-mix(in srgb, rgb(var(--color-success)) 60%, black);
-  --color-success-soft: color-mix(in srgb, rgb(var(--color-success)) 14%, white);
-  --color-warning-strong: color-mix(in srgb, rgb(var(--color-warning)) 50%, black);
-  --color-warning-soft: color-mix(in srgb, rgb(var(--color-warning)) 20%, white);
-  --color-info-strong: color-mix(in srgb, rgb(var(--color-info)) 75%, black);
-  --color-info-soft: color-mix(in srgb, rgb(var(--color-info)) 16%, white);
-  --color-danger-strong: color-mix(in srgb, rgb(var(--color-danger)) 70%, black);
-  --color-danger-soft: color-mix(in srgb, rgb(var(--color-danger)) 16%, white);
+  /* Derived shades: do not edit, they follow the colours above.
+     "soft" mixes the colour into the card surface, "strong" into --tone-contrast,
+     so they adapt to day and night mode automatically. */
+  --color-accent-strong: color-mix(in srgb, rgb(var(--color-accent)) 75%, rgb(var(--tone-contrast)));
+  --color-accent-soft: color-mix(in srgb, rgb(var(--color-accent)) 12%, rgb(var(--color-surface)));
+  --color-accent-tint: color-mix(in srgb, rgb(var(--color-accent)) 22%, rgb(var(--color-surface)));
+
+  --color-success-strong: color-mix(in srgb, rgb(var(--color-success)) 60%, rgb(var(--tone-contrast)));
+  --color-success-soft: color-mix(in srgb, rgb(var(--color-success)) 14%, rgb(var(--color-surface)));
+  --color-warning-strong: color-mix(in srgb, rgb(var(--color-warning)) 50%, rgb(var(--tone-contrast)));
+  --color-warning-soft: color-mix(in srgb, rgb(var(--color-warning)) 20%, rgb(var(--color-surface)));
+  --color-info-strong: color-mix(in srgb, rgb(var(--color-info)) 75%, rgb(var(--tone-contrast)));
+  --color-info-soft: color-mix(in srgb, rgb(var(--color-info)) 16%, rgb(var(--color-surface)));
+  --color-danger-strong: color-mix(in srgb, rgb(var(--color-danger)) 70%, rgb(var(--tone-contrast)));
+  --color-danger-soft: color-mix(in srgb, rgb(var(--color-danger)) 16%, rgb(var(--color-surface)));
+}
+
+/*
+ * BACKGROUND presets (Settings > Appearance). Each one only changes the page background (canvas)
+ * and the panel colour (shell). The default "Cloud" is the :root values above.
+ * Add a preset: add a pair here (day + night) and one entry in src/utils/appearance.js.
+ */
+:root[data-bg='sand'] { --color-canvas: 232 226 217; --color-shell: 249 246 241; }
+:root[data-bg='mint'] { --color-canvas: 214 232 224; --color-shell: 240 249 245; }
+:root[data-bg='lavender'] { --color-canvas: 225 223 238; --color-shell: 246 245 251; }
+
+/*
+ * NIGHT mode (Settings > Appearance, or the moon button in the header).
+ * Screen only: printed invoices stay light.
+ */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-canvas: 11 15 20;
+    --color-shell: 18 24 31;
+    --color-surface: 27 35 45;
+    --color-ink: 232 238 243;
+    --color-subtle: 170 183 194;
+    --color-muted: 143 157 169;
+    --color-line: 44 55 66;
+    --color-track: 58 71 84;
+    --tone-contrast: 255 255 255;
+  }
+  :root[data-theme='dark'][data-bg='sand'] { --color-canvas: 20 16 12; --color-shell: 29 24 19; }
+  :root[data-theme='dark'][data-bg='mint'] { --color-canvas: 10 20 16; --color-shell: 16 29 24; }
+  :root[data-theme='dark'][data-bg='lavender'] { --color-canvas: 15 14 24; --color-shell: 22 21 34; }
 }

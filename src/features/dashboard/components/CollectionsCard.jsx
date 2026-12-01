@@ -16,7 +16,7 @@ export default function CollectionsCard({ weekly, collected }) {
           <LineChart data={weekly} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
             <CartesianGrid vertical={false} stroke={cssColor('line')} />
             <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: cssColor('muted') }} interval="preserveStartEnd" />
-            <Tooltip contentStyle={chartTooltipStyle} itemStyle={{ color: '#fff' }} labelStyle={{ color: '#fff' }} formatter={(value, name) => [formatCurrencyWhole(value), name]} />
+            <Tooltip contentStyle={chartTooltipStyle} itemStyle={{ color: cssColor('surface') }} labelStyle={{ color: cssColor('surface') }} formatter={(value, name) => [formatCurrencyWhole(value), name]} />
             <Line type="monotone" name="Insurance" dataKey="insurance" stroke={cssColor('accent')} strokeWidth={3} dot={false} />
             <Line type="monotone" name="Self-pay" dataKey="selfPay" stroke={cssColor('ink')} strokeWidth={2} dot={false} />
           </LineChart>

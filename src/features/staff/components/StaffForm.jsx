@@ -99,7 +99,7 @@ export default function StaffForm({ member = null, fixedRole, departments, onDon
                     type="button"
                     aria-pressed={on}
                     onClick={() => field.onChange(on ? field.value.filter((d) => d !== day.value) : [...field.value, day.value])}
-                    className={`rounded-full px-4 py-2 text-sm font-bold ${on ? 'bg-ink text-white' : 'bg-shell text-ink hover:bg-line'}`}
+                    className={`rounded-full px-4 py-2 text-sm font-bold ${on ? 'bg-ink text-surface' : 'bg-shell text-ink hover:bg-line'}`}
                   >
                     {day.label}
                   </button>

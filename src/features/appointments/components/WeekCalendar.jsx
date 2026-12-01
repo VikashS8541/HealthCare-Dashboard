@@ -26,10 +26,10 @@ export default function WeekCalendar({ date, appointments, patientById, onSelect
               <button
                 type="button"
                 onClick={() => onSelectDay(day)}
-                className={`rounded-xl px-2 py-2 text-left text-sm font-bold ${isToday ? 'bg-ink text-white' : 'hover:bg-line'}`}
+                className={`rounded-xl px-2 py-2 text-left text-sm font-bold ${isToday ? 'bg-ink text-surface' : 'hover:bg-line'}`}
               >
                 {formatDate(day, 'EEE d')}
-                <span className={`block text-xs font-medium ${isToday ? 'text-white/70' : 'text-muted'}`}>{visits.length} visits</span>
+                <span className={`block text-xs font-medium ${isToday ? 'text-surface/70' : 'text-muted'}`}>{visits.length} visits</span>
               </button>
               <div className="flex max-h-[420px] flex-col gap-1 overflow-y-auto">
                 {visits.length === 0 && <p className="px-2 py-3 text-xs text-muted">No visits</p>}

@@ -62,7 +62,7 @@ export default function Sidebar({ collapsed = false, onToggleCollapse, onNavigat
             <Link
               to="/access"
               onClick={onNavigate}
-              className="flex min-h-12 items-center justify-center rounded-2xl bg-ink text-[15px] font-bold text-white hover:bg-ink/85"
+              className="flex min-h-12 items-center justify-center rounded-2xl bg-ink text-[15px] font-bold text-surface hover:bg-ink/85"
             >
               Review requests
             </Link>

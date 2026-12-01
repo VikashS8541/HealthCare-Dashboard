@@ -35,9 +35,9 @@ export default function TrendCard({ trend, canOpen }) {
                 </linearGradient>
               </defs>
               <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: cssColor('muted') }} />
-              <Tooltip contentStyle={chartTooltipStyle} itemStyle={{ color: '#fff' }} labelStyle={{ color: '#fff' }} formatter={(value) => [`${value} visits`, '']} separator="" cursor={{ stroke: cssColor('track') }} />
+              <Tooltip contentStyle={chartTooltipStyle} itemStyle={{ color: cssColor('surface') }} labelStyle={{ color: cssColor('surface') }} formatter={(value) => [`${value} visits`, '']} separator="" cursor={{ stroke: cssColor('track') }} />
               <Area type="monotone" dataKey="visits" stroke={cssColor('accent')} strokeWidth={3} fill="url(#trendFill)" />
-              <ReferenceDot x={peak.label} y={peak.visits} r={5} fill="#fff" stroke={cssColor('accent')} strokeWidth={3} />
+              <ReferenceDot x={peak.label} y={peak.visits} r={5} fill={cssColor('surface')} stroke={cssColor('accent')} strokeWidth={3} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

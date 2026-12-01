@@ -1218,6 +1218,15 @@ history. Vercel free (hobby) is for personal and non-commercial use.
   from the `xl` breakpoint up; below `md` the whole pill is hidden. It is separate from the fixed demo clock used for data.
 - **Sidebar width.** 290px (`lg`) and 300px (`xl`) so "Staff and departments" fits on one line; labels use `whitespace-nowrap`. The mobile drawer
   is separate and 290px. Collapsed width is 88px.
+- **Day / night mode and background presets.** All colours are tokens, so night mode is just a second set of token values:
+  `tokens.css` has `:root[data-theme='dark']` (inside `@media screen`, so printed invoices stay light) and background presets
+  `:root[data-bg='sand' | 'mint' | 'lavender']` (each with a night variant). The "soft" shades mix into the card surface and the "strong" shades
+  into `--tone-contrast` (black by day, white by night), so badges adapt automatically. `utils/appearance.js` is a tiny store that sets
+  `data-theme` and `data-bg` on `<html>` and saves the choice in `localStorage` **per device** (a personal preference; the accent stays shared
+  in the database). `hooks/useAppearance.js` exposes it, `ThemeSync` applies it (and follows the device when set to System), a script in
+  `index.html` applies it before first paint (no flash), the header has a sun/moon button, and Settings > Appearance has Mode and Background.
+  Rule that came with it: never write `text-white` on `bg-ink` (ink turns light at night); use `text-surface`. Chart tooltips use the same tokens.
+  To add a background: one CSS pair in `tokens.css` plus one entry in `BACKGROUNDS`.
 - **Login tabs.** Two pill buttons with `role="tablist"`/`role="tab"` and `aria-selected`; the heading changes between "Sign in to Carevia" and
   "Create your account".
 - **Forms.** Sign-up reuses `Input` with `hint` and `error`, `autoComplete="new-password"`, and a disabled button with "Creating account…" while sending.

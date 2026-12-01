@@ -9,6 +9,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>Carevia</title>
+    <script>
+      // Apply the saved day/night mode and background BEFORE the page paints (no flash of the wrong theme).
+      try {
+        var a = JSON.parse(localStorage.getItem('carevia.appearance') || '{}')
+        var dark = a.theme === 'dark' || (a.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        var root = document.documentElement
+        root.dataset.theme = dark ? 'dark' : 'light'
+        if (a.background && a.background !== 'cloud') root.dataset.bg = a.background
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

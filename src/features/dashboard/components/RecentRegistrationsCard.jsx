@@ -32,7 +32,7 @@ export default function RecentRegistrationsCard({ patients }) {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={monthly} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>
             <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: cssColor('muted') }} />
-            <Tooltip cursor={false} contentStyle={chartTooltipStyle} itemStyle={{ color: '#fff' }} labelStyle={{ color: '#fff' }} />
+            <Tooltip cursor={false} contentStyle={chartTooltipStyle} itemStyle={{ color: cssColor('surface') }} labelStyle={{ color: cssColor('surface') }} />
             <Bar dataKey="patients" name="Registered" fill={cssColor('accent')} radius={[8, 8, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>

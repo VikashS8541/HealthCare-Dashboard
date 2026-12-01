@@ -54,7 +54,7 @@ export default function DashboardLayout() {
           {preview && (
             <div role="status" className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-warning-soft px-4 py-3 text-sm font-semibold text-warning-strong">
               <span>Previewing the custom role "{preview.name}". Navigation follows that role's permissions.</span>
-              <button type="button" onClick={exitPreview} className="rounded-full bg-ink px-4 py-1.5 text-white">
+              <button type="button" onClick={exitPreview} className="rounded-full bg-ink px-4 py-1.5 text-surface">
                 Exit preview
               </button>
             </div>

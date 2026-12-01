@@ -43,11 +43,11 @@ export default function ToastProvider({ children }) {
             <div
               key={toast.id}
               role="status"
-              className="pointer-events-auto flex items-start gap-3 rounded-2xl bg-ink px-4 py-3 text-sm font-medium text-white shadow-lg"
+              className="pointer-events-auto flex items-start gap-3 rounded-2xl bg-ink px-4 py-3 text-sm font-medium text-surface shadow-lg"
             >
               <Icon size={20} className={`mt-0.5 shrink-0 ${className}`} aria-hidden="true" />
               <span className="flex-1">{toast.message}</span>
-              <button type="button" aria-label="Dismiss" onClick={() => dismiss(toast.id)} className="text-white/70 hover:text-white">
+              <button type="button" aria-label="Dismiss" onClick={() => dismiss(toast.id)} className="text-surface/70 hover:text-surface">
                 <X size={16} />
               </button>
             </div>

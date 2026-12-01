@@ -14,7 +14,7 @@ export default function Tabs({ tabs, value, onChange, label }) {
             aria-controls={`panel-${tab.value}`}
             onClick={() => onChange(tab.value)}
             className={`rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${
-              active ? 'bg-ink text-white' : 'bg-surface text-ink hover:bg-line'
+              active ? 'bg-ink text-surface' : 'bg-surface text-ink hover:bg-line'
             }`}
           >
             {tab.label}

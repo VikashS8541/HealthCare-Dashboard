@@ -1,6 +1,6 @@
 const VARIANTS = {
   primary: 'bg-accent text-white hover:bg-accent-strong',
-  dark: 'bg-ink text-white hover:bg-ink/85',
+  dark: 'bg-ink text-surface hover:bg-ink/85',
   secondary: 'bg-shell text-ink hover:bg-line',
   outline: 'border border-line bg-surface text-ink hover:bg-shell',
   danger: 'bg-danger text-white hover:bg-danger-strong',

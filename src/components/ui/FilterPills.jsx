@@ -11,7 +11,7 @@ export default function FilterPills({ options, value, onChange, label, className
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
-              active ? 'bg-ink text-white' : 'bg-shell text-ink hover:bg-line'
+              active ? 'bg-ink text-surface' : 'bg-shell text-ink hover:bg-line'
             }`}
           >
             {option.label}

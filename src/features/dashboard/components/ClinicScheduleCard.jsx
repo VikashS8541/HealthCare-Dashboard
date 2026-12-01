@@ -61,7 +61,7 @@ export default function ClinicScheduleCard({ appointments, patientById, roomsInU
                 aria-pressed={isSelected}
                 onClick={() => setSelected(date)}
                 className={`aspect-square min-w-9 rounded-full text-sm font-bold ${
-                  isSelected ? 'bg-ink text-white' : weekend ? 'bg-shell text-ink' : 'bg-accent-soft text-ink hover:bg-accent-tint'
+                  isSelected ? 'bg-ink text-surface' : weekend ? 'bg-shell text-ink' : 'bg-accent-soft text-ink hover:bg-accent-tint'
                 }`}
               >
                 {formatDate(date, 'd')}
@@ -80,7 +80,7 @@ export default function ClinicScheduleCard({ appointments, patientById, roomsInU
               key={time}
               to={`/appointments?date=${selected}`}
               className={`flex min-h-12 items-center justify-center rounded-full text-sm font-semibold ${
-                i === 0 ? 'bg-ink text-white' : 'bg-shell text-ink hover:bg-line'
+                i === 0 ? 'bg-ink text-surface' : 'bg-shell text-ink hover:bg-line'
               }`}
             >
               {time}

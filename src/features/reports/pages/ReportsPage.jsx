@@ -32,7 +32,7 @@ const SECTIONS = [
 
 const STATUS_COLORS = { scheduled: 'track', confirmed: 'accent', checked_in: 'success', in_consultation: 'info', completed: 'success', cancelled: 'danger', no_show: 'warning' }
 const axisTick = { fontSize: 12, fill: cssColor('muted') }
-const tooltipProps = { contentStyle: chartTooltipStyle, itemStyle: { color: '#fff' }, labelStyle: { color: '#fff' } }
+const tooltipProps = { contentStyle: chartTooltipStyle, itemStyle: { color: cssColor('surface') }, labelStyle: { color: cssColor('surface') } }
 
 const col = (id, header, render) => ({ id, header, cell: ({ row }) => render(row.original) })
 

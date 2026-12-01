@@ -1,8 +1,9 @@
 import { format } from 'date-fns'
-import { Calendar, Menu, Plus } from 'lucide-react'
+import { Calendar, Menu, Moon, Plus, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Button from '@/components/ui/Button'
+import { useAppearance } from '@/hooks/useAppearance'
 import { useAuth } from '@/hooks/useAuth'
 import { findNavItem } from '@/routes/routeConfig'
 import GlobalSearch from './GlobalSearch'
@@ -23,6 +24,22 @@ function LiveClock() {
         <span className="hidden text-muted xl:inline"> · {format(now, 'h:mm a')}</span>
       </time>
     </div>
+  )
+}
+
+// Quick day / night switch. The full options (System, background) are in Settings > Appearance.
+function ThemeToggle() {
+  const { isDark, toggleTheme } = useAppearance()
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={isDark ? 'Switch to day mode' : 'Switch to night mode'}
+      title={isDark ? 'Day mode' : 'Night mode'}
+      className="flex h-14 w-14 items-center justify-center rounded-full bg-surface text-ink hover:bg-line"
+    >
+      {isDark ? <Sun size={22} strokeWidth={1.8} /> : <Moon size={22} strokeWidth={1.8} />}
+    </button>
   )
 }
 
@@ -47,6 +64,7 @@ export default function Header({ onOpenMenu }) {
         <GlobalSearch />
       </div>
       <NotificationMenu />
+      <ThemeToggle />
       <LiveClock />
       {showAction && (
         <Button size="lg" icon={Plus} onClick={() => navigate(action.to)}>
