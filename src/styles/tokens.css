@@ -1,0 +1,47 @@
+/*
+ * Carevia design tokens: THE single place to change the look of the app.
+ *
+ * Colours are stored as space-separated RGB channels so Tailwind can add
+ * opacity (e.g. `bg-accent/20`). The "soft" and "strong" shades are derived
+ * automatically, so changing --color-accent below re-themes the whole app.
+ *
+ * Try these accents from the design: 11 127 69 (green), 11 110 110 (teal),
+ * 31 95 168 (blue), 75 95 181 (indigo).
+ */
+:root {
+  /* Typography (font itself is loaded from Google Fonts in index.html) */
+  --font-sans: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Brand */
+  --color-accent: 11 127 69;
+
+  /* Status */
+  --color-success: 31 175 107;
+  --color-warning: 226 166 27;
+  --color-info: 47 111 196;
+  --color-danger: 212 83 63;
+
+  /* Neutrals */
+  --color-canvas: 217 225 231; /* page background behind the app shell */
+  --color-shell: 242 246 249; /* app shell / panels */
+  --color-surface: 255 255 255; /* cards */
+  --color-ink: 16 24 32; /* primary text, dark buttons */
+  --color-subtle: 74 90 102; /* secondary text */
+  --color-muted: 95 110 122; /* captions */
+  --color-line: 226 232 237; /* borders, dividers */
+  --color-track: 203 213 220; /* empty meter bars, chart grid */
+
+  /* Derived shades: do not edit, they follow the colours above */
+  --color-accent-strong: color-mix(in srgb, rgb(var(--color-accent)) 75%, black);
+  --color-accent-soft: color-mix(in srgb, rgb(var(--color-accent)) 12%, white);
+  --color-accent-tint: color-mix(in srgb, rgb(var(--color-accent)) 22%, white);
+
+  --color-success-strong: color-mix(in srgb, rgb(var(--color-success)) 60%, black);
+  --color-success-soft: color-mix(in srgb, rgb(var(--color-success)) 14%, white);
+  --color-warning-strong: color-mix(in srgb, rgb(var(--color-warning)) 50%, black);
+  --color-warning-soft: color-mix(in srgb, rgb(var(--color-warning)) 20%, white);
+  --color-info-strong: color-mix(in srgb, rgb(var(--color-info)) 75%, black);
+  --color-info-soft: color-mix(in srgb, rgb(var(--color-info)) 16%, white);
+  --color-danger-strong: color-mix(in srgb, rgb(var(--color-danger)) 70%, black);
+  --color-danger-soft: color-mix(in srgb, rgb(var(--color-danger)) 16%, white);
+}

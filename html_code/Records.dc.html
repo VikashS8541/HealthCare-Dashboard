@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carevia Patient record access</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Urbanist,system-ui,sans-serif;background:#D9E1E7}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="font-family: Urbanist, system-ui, sans-serif; color: #101820; background: #D9E1E7; width: 100%; box-sizing: border-box; padding: 40px; min-height: 1000px">
+<div style="max-width: 1360px; margin: 0 auto; background: #F2F6F9; border-radius: 36px; padding: 24px; box-sizing: border-box; box-shadow: 0 30px 60px -30px rgba(16,24,32,0.25); display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+
+<aside style="flex: 0 1 270px; min-width: min(270px, 100%); background: #FFFFFF; border-radius: 28px; padding: 24px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<a href="Dashboard.dc.html" style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; padding: 0 6px">
+<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="{{accent}}"></rect><path d="M5 17h5l3-7 5 13 3-6h6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+Carevia
+</a>
+<nav style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="min-height: 48px; display: flex; align-items: center; gap: 14px; padding: 0 14px; border-radius: 14px; font-size: 16px; font-weight: 600; background: {{n.bg}}; color: {{n.fg}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+{{n.label}}
+</a>
+</sc-for>
+</nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 0 6px">
+<div style="width: 46px; height: 46px; border-radius: 999px; background: #D7EFE2; color: #0B5F37; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center">SQ</div>
+<div><div style="font-size: 16px; font-weight: 700">Samir Qureshi</div><div style="font-size: 13px; color: #5F6E7A">Practice administrator</div></div>
+</div>
+</aside>
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<label style="flex: 1 1 260px; position: relative; display: block">
+<span style="position: absolute; left: -9999px">Search</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 20px; top: 20px"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"></path></svg>
+<input type="search" placeholder="Search patients by name or MRN" style="width: 100%; box-sizing: border-box; height: 60px; border: 0; border-radius: 999px; background: #FFFFFF; padding: 0 24px 0 54px; font: inherit; font-size: 16px; color: #101820">
+</label>
+<button aria-label="Notifications" style="width: 60px; height: 60px; border: 0; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>
+<div style="height: 60px; padding: 0 22px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg>November 30, 2026</div>
+<button style="height: 60px; padding: 0 26px; border: 0; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add patient</button>
+</div>
+
+<h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Patient record</h1>
+
+<!-- patient banner -->
+<section style="background: #FFFFFF; border-radius: 28px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 18px; min-width: 0">
+<div style="width: 68px; height: 68px; border-radius: 999px; background: #BFE8D2; color: #0F2A1D; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none">AP</div>
+<div>
+<div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">Ana Petrova</div>
+<div style="font-size: 15px; color: #5F6E7A; margin-top: 2px">Female, 52 / DOB 14 Mar 1974 / MRN 004218</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 14px; color: #5F6E7A">
+<div><div style="font-weight: 500">Primary clinician</div><div style="font-size: 18px; font-weight: 700; color: #101820; margin-top: 2px">Dr. Helen Ellis</div></div>
+<div><div style="font-weight: 500">Department</div><div style="font-size: 18px; font-weight: 700; color: #101820; margin-top: 2px">Cardiology</div></div>
+<div><div style="font-weight: 500">Alert</div><div style="font-size: 13px; font-weight: 700; margin-top: 5px; padding: 6px 12px; border-radius: 999px; background: #FBE4E1; color: #A12A1E; display: inline-block">Penicillin allergy</div></div>
+</div>
+</section>
+
+<!-- tabs -->
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border-radius: 28px; padding: 24px 8px 12px">
+<div style="padding: 0 16px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em">Who can open this chart</h2>
+<div style="font-size: 14px; color: #5F6E7A; margin-top: 4px">Access comes from role, department and care-team membership.</div>
+</div>
+<button style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #101820; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Grant temporary access</button>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 680px; display: flex; flex-direction: column; gap: 6px; padding: 0 8px">
+<sc-for list="{{access}}" as="a" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 1.6fr 1.5fr 1.2fr 110px; gap: 12px; padding: 12px 16px; border-radius: 18px; background: {{a.rowBg}}; align-items: center; font-size: 15px">
+<div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<div style="width: 42px; height: 42px; border-radius: 999px; background: {{a.av}}; color: #0F2A1D; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none">{{a.initials}}</div>
+<div style="min-width: 0"><div style="font-weight: 700">{{a.name}}</div><div style="font-size: 13px; color: #5F6E7A">{{a.role}}</div></div>
+</div>
+<div><span style="font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: {{a.bg}}; color: {{a.fg}}; white-space: nowrap">{{a.level}}</span></div>
+<div style="color: #3A4A55">{{a.basis}}</div>
+<div style="color: #3A4A55">{{a.last}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="flex: 1 1 320px; min-width: 0; background: #E4F4EB; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em">Audit trail</h2>
+<sc-for list="{{audit}}" as="e" hint-placeholder-count="5">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-size: 13px; color: #5F6E7A; font-weight: 600">{{e.when}}</span>
+<span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: {{e.bg}}; color: {{e.fg}}">{{e.kind}}</span>
+</div>
+<div style="font-size: 15px; line-height: 1.4"><span style="font-weight: 700">{{e.who}}</span> {{e.what}}</div>
+</div>
+</sc-for>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0B7F45","options":["#0B7F45","#0B6E6E","#1F5FA8","#4B5FB5"]},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const ok = { bg: '#DDF3EC', fg: '#0B5F37' };
+const wait = { bg: '#FDF0D5', fg: '#7A4A00' };
+const live = { bg: '#E0ECFB', fg: '#1D4C99' };
+const calm = { bg: '#E9EEF1', fg: '#3A4A55' };
+const bad = { bg: '#FBE4E1', fg: '#A12A1E' };
+const items = [
+{ label: 'Dashboard', href: 'Dashboard.dc.html', d: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z' },
+{ label: 'Appointments', href: 'Appointments.dc.html', d: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z' },
+{ label: 'Patients', href: 'Records.dc.html', d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8' },
+{ label: 'Staff and departments', href: 'Staff.dc.html', d: 'M2 7h20v14H2zM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2' },
+{ label: 'Billing', href: 'Billing.dc.html', d: 'M2 5h20v14H2zM2 10h20' },
+{ label: 'Access and audit', href: 'Main.dc.html', d: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' }
+];
+const a = (name, initials, av, role, level, c, basis, last, hl) => ({ name, initials, av, role, level, bg: c.bg, fg: c.fg, basis, last, rowBg: hl ? '#F2F6F9' : '#FFFFFF' });
+const e = (when, kind, c, who, what) => ({ when, kind, bg: c.bg, fg: c.fg, who, what });
+return {
+accent: this.props.accent ?? '#0B7F45',
+nav: items.map((n) => ({ ...n, bg: n.label === 'Patients' ? '#F2F6F9' : 'transparent', fg: n.label === 'Patients' ? '#101820' : '#4A5A66' })),
+tabs: ['Summary', 'Visit notes', 'Results', 'Documents', 'Access'].map((label) => ({ label, bg: label === 'Access' ? '#101820' : '#FFFFFF', fg: label === 'Access' ? '#FFFFFF' : '#101820' })),
+access: [
+a('Dr. Helen Ellis', 'HE', '#BFE8D2', 'Physician, Cardiology', 'Full chart', ok, 'Treating clinician', 'Today, 09:02', true),
+a('Priya Nair', 'PN', '#C9DDF5', 'Registered nurse, Cardiology', 'Notes and results', live, 'Care team', 'Today, 08:55', false),
+a('Dr. Jonas Weber', 'JW', '#E3D8F3', 'Physician, Dermatology', 'Summary, read only', calm, 'Referral, ends 12 Dec', '24 Nov', true),
+a('Rhea Kapoor', 'RK', '#F6E3A8', 'Front desk lead', 'Demographics and visits', calm, 'Role: Front desk', 'Today, 08:41', false),
+a('Owen Castillo', 'OC', '#F3D3CC', 'Billing officer', 'Invoices and claims', calm, 'Role: Billing officer', '27 Nov', true)
+],
+audit: [
+e('Today, 09:02', 'Viewed', calm, 'Dr. Helen Ellis', 'opened the cardiology visit note.'),
+e('Today, 08:55', 'Edited', live, 'Priya Nair', 'recorded blood pressure and weight.'),
+e('Today, 08:41', 'Edited', live, 'Rhea Kapoor', 'checked the patient in for 09:00.'),
+e('27 Nov, 14:05', 'Denied', bad, 'Dr. Amara Mbeki', 'tried to open the chart. Not on the care team.'),
+e('27 Nov, 11:20', 'Exported', wait, 'Owen Castillo', 'exported invoice INV-20418 as PDF.')
+]
+};
+}
+}
+</script>
+</body>
+</html>
