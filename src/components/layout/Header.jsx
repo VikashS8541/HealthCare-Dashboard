@@ -1,12 +1,30 @@
+import { format } from 'date-fns'
 import { Calendar, Menu, Plus } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Button from '@/components/ui/Button'
-import { DEMO_TODAY } from '@/constants/demo'
 import { useAuth } from '@/hooks/useAuth'
 import { findNavItem } from '@/routes/routeConfig'
-import { formatDate } from '@/utils/date'
 import GlobalSearch from './GlobalSearch'
 import NotificationMenu from './NotificationMenu'
+
+// Real date and time from the user's device, refreshed every 30 seconds.
+function LiveClock() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 30_000)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <div className="hidden h-14 items-center gap-2.5 whitespace-nowrap rounded-full bg-surface px-5 text-[15px] font-semibold md:flex">
+      <Calendar size={20} strokeWidth={1.8} aria-hidden="true" />
+      <time dateTime={now.toISOString()}>
+        {format(now, 'MMMM d, yyyy')}
+        <span className="hidden text-muted xl:inline"> · {format(now, 'h:mm a')}</span>
+      </time>
+    </div>
+  )
+}
 
 export default function Header({ onOpenMenu }) {
   const { can } = useAuth()
@@ -29,10 +47,7 @@ export default function Header({ onOpenMenu }) {
         <GlobalSearch />
       </div>
       <NotificationMenu />
-      <div className="hidden h-14 items-center gap-2.5 rounded-full bg-surface px-5 text-[15px] font-semibold md:flex">
-        <Calendar size={20} strokeWidth={1.8} aria-hidden="true" />
-        {formatDate(DEMO_TODAY, 'MMMM d, yyyy')}
-      </div>
+      <LiveClock />
       {showAction && (
         <Button size="lg" icon={Plus} onClick={() => navigate(action.to)}>
           <span className="whitespace-nowrap">{action.label}</span>

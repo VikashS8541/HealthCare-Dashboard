@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "appwrite:check": "node scripts/setup-appwrite.mjs --dry-run",
     "appwrite:setup": "node scripts/setup-appwrite.mjs",
-    "appwrite:verify": "node scripts/verify-appwrite.mjs"
+    "appwrite:verify": "node scripts/verify-appwrite.mjs",
+    "appwrite:function": "node scripts/deploy-function.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

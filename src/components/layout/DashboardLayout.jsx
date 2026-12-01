@@ -27,7 +27,7 @@ export default function DashboardLayout() {
   return (
     <div className="min-h-screen bg-canvas sm:p-4 lg:p-10 print:bg-white print:p-0">
       <div className="mx-auto flex max-w-[1360px] items-stretch gap-6 bg-shell p-3 sm:rounded-shell sm:p-6 sm:shadow-shell lg:min-h-[calc(100vh-5rem)] print:p-0 print:shadow-none">
-        <div className={`hidden shrink-0 lg:block no-print ${collapsed ? 'w-[88px]' : 'w-[270px]'}`}>
+        <div className={`hidden shrink-0 lg:block no-print ${collapsed ? 'w-[88px]' : 'w-[290px] xl:w-[300px]'}`}>
           <div className="sticky top-6 h-[calc(100vh-3rem)] min-h-[560px]">
             <Sidebar collapsed={collapsed} onToggleCollapse={() => setCollapsed((v) => !v)} />
           </div>

@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { can as roleCan } from '@/constants/permissions'
 import { DEMO_USERS } from '@/features/auth/demoUsers'
-import { restoreSession, signIn, signOut } from '@/services/appwrite/appwriteAuth'
+import { restoreSession, signIn, signOut, signUp } from '@/services/appwrite/appwriteAuth'
 import { isAppwrite } from '@/services/dataSource'
 import { AuthContext } from './authContext'
 
@@ -48,6 +48,8 @@ export default function AuthProvider({ children }) {
   // True after an explicit sign-out (or idle timeout): the login page must not send the NEXT user
   // back to the previous user's last page.
   const [sessionEnded, setSessionEnded] = useState(false)
+  // Appwrite mode: an account that exists but has no role yet ({ name, email }), waiting for a Super Admin.
+  const [pendingAccount, setPendingAccount] = useState(null)
   // preview = { name, permissions } while "previewing" a custom role, otherwise null
   const [preview, setPreview] = useState(readPreview)
 
@@ -56,7 +58,8 @@ export default function AuthProvider({ children }) {
     let active = true
     restoreSession().then((restored) => {
       if (!active) return
-      setUser(restored)
+      setUser(restored.user)
+      setPendingAccount(restored.pending)
       setIsLoading(false)
     })
     return () => {
@@ -87,16 +90,38 @@ export default function AuthProvider({ children }) {
     [queryClient],
   )
 
-  /** Appwrite mode: real email + password. Throws a readable error on failure. */
-  const loginWithPassword = useCallback(
-    async (email, password) => {
-      const next = await signIn(email, password)
+  const applySession = useCallback(
+    ({ user: next, pending }) => {
       queryClient.clear() // never reuse another user's cached data
       setSessionEnded(false)
       setUser(next)
+      setPendingAccount(pending)
     },
     [queryClient],
   )
+
+  /** Appwrite mode: real email + password. Throws on failure; the form shows a readable message. */
+  const loginWithPassword = useCallback(
+    async (email, password) => {
+      applySession(await signIn(email, password))
+    },
+    [applySession],
+  )
+
+  /** Appwrite mode: create an account. It stays "pending" until a Super Admin assigns a role. */
+  const register = useCallback(
+    async (details) => {
+      applySession(await signUp(details))
+    },
+    [applySession],
+  )
+
+  /** Pending account: ask Appwrite again whether a role was assigned. Resolves true when approved. */
+  const checkApproval = useCallback(async () => {
+    const restored = await restoreSession()
+    if (restored.user) applySession(restored)
+    return Boolean(restored.user)
+  }, [applySession])
 
   const logout = useCallback(() => {
     if (isAppwrite) signOut()
@@ -104,6 +129,7 @@ export default function AuthProvider({ children }) {
     store(PREVIEW_KEY, null)
     setSessionEnded(true)
     setUser(null)
+    setPendingAccount(null)
     setPreview(null)
   }, [])
 
@@ -120,12 +146,15 @@ export default function AuthProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
+      pendingAccount,
       preview,
       isLoading,
       sessionEnded,
       isAuthenticated: Boolean(user),
       login,
       loginWithPassword,
+      register,
+      checkApproval,
       logout,
       startPreview,
       exitPreview,
@@ -134,7 +163,7 @@ export default function AuthProvider({ children }) {
         return preview ? preview.permissions.includes(permission) : roleCan(user.role, permission)
       },
     }),
-    [user, preview, isLoading, sessionEnded, login, loginWithPassword, logout, startPreview, exitPreview],
+    [user, pendingAccount, preview, isLoading, sessionEnded, login, loginWithPassword, register, checkApproval, logout, startPreview, exitPreview],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -47,7 +47,7 @@ export default function Sidebar({ collapsed = false, onToggleCollapse, onNavigat
             }
           >
             <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
-            <span className={collapsed ? 'sr-only' : ''}>{label}</span>
+            <span className={collapsed ? 'sr-only' : 'whitespace-nowrap'}>{label}</span>
           </NavLink>
         ))}
       </nav>

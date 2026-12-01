@@ -1,15 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { z } from 'zod'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import { useAuth } from '@/hooks/useAuth'
-
-const schema = z.object({
-  email: z.string().trim().email('Enter a valid email address'),
-  password: z.string().min(8, 'Passwords have at least 8 characters'),
-})
+import { friendlyAuthError } from '@/services/appwrite/appwriteAuth'
+import { signInSchema } from '../authSchemas'
 
 /** Real sign-in (Appwrite mode). The password is sent to Appwrite and never stored by the app. */
 export default function PasswordLoginForm() {
@@ -19,14 +15,14 @@ export default function PasswordLoginForm() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(schema), defaultValues: { email: '', password: '' } })
+  } = useForm({ resolver: zodResolver(signInSchema), defaultValues: { email: '', password: '' } })
 
   const onSubmit = async ({ email, password }) => {
     setServerError('')
     try {
       await loginWithPassword(email, password)
     } catch (error) {
-      setServerError(error?.message ?? 'Could not sign in.')
+      setServerError(friendlyAuthError(error, 'Could not sign in.'))
     }
   }
 
@@ -40,7 +36,7 @@ export default function PasswordLoginForm() {
         </p>
       )}
       <Button type="submit" size="lg" disabled={isSubmitting}>
-        Sign in
+        {isSubmitting ? 'Signing in…' : 'Sign in'}
       </Button>
     </form>
   )

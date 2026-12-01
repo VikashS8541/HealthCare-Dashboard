@@ -11,12 +11,15 @@ import Logo from '@/components/layout/Logo'
 import { allowedPath } from '@/routes/routeConfig'
 import { isAppwrite } from '@/services/dataSource'
 import PasswordLoginForm from '../components/PasswordLoginForm'
+import PendingApproval from '../components/PendingApproval'
+import SignUpForm from '../components/SignUpForm'
 import { DEMO_USERS } from '../demoUsers'
 
 export default function LoginPage() {
-  const { isAuthenticated, login, can } = useAuth()
+  const { isAuthenticated, login, can, pendingAccount } = useAuth()
   const { settings } = useSettings()
   const location = useLocation()
+  const [mode, setMode] = useState('signin') // Appwrite mode: 'signin' | 'signup'
   const [pending, setPending] = useState(null) // user waiting for the demo two-step code
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
@@ -46,18 +49,45 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-canvas p-4">
       <div className="w-full max-w-xl rounded-shell bg-shell p-6 shadow-shell sm:p-10">
         <Logo />
-        <h1 className="mt-4 mb-6 text-3xl text-center font-semibold tracking-tight sm:text-4xl">Sign in to Carevia</h1>
-        <p role="note" className="mt-3 flex gap-2 rounded-2xl justify-center text-center bg-warning-soft p-3 text-sm text-warning-strong">
-          <ShieldAlert size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-          <span>
-            {isAppwrite
-              ? 'Portfolio demo with fictional data only. Sign in with a demo account; never enter real patient information.'
-              : 'Frontend demo with fictional data. Choosing a user only switches the demo role; it provides no real security, and there are no passwords.'}
-          </span>
-        </p>
+        {isAppwrite && pendingAccount ? (
+          <PendingApproval />
+        ) : (
+          <>
+            <h1 className="mt-4 mb-6 text-3xl text-center font-semibold tracking-tight sm:text-4xl">
+              {isAppwrite && mode === 'signup' ? 'Create your account' : 'Sign in to Carevia'}
+            </h1>
+            {isAppwrite && (
+              <div role="tablist" aria-label="Sign in or sign up" className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-surface p-1">
+                {[
+                  ['signin', 'Sign in'],
+                  ['signup', 'Sign up'],
+                ].map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    role="tab"
+                    aria-selected={mode === value}
+                    onClick={() => setMode(value)}
+                    className={`min-h-11 rounded-full text-[15px] font-bold transition-colors ${mode === value ? 'bg-accent text-white' : 'text-subtle hover:bg-shell'}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <p role="note" className="mt-3 flex gap-2 rounded-2xl justify-center text-center bg-warning-soft p-3 text-sm text-warning-strong">
+              <ShieldAlert size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+              <span>
+                {isAppwrite
+                  ? 'Portfolio demo with fictional data only. Never enter real patient information.'
+                  : 'Frontend demo with fictional data. Choosing a user only switches the demo role; it provides no real security, and there are no passwords.'}
+              </span>
+            </p>
+          </>
+        )}
 
         {isAppwrite ? (
-          <PasswordLoginForm />
+          pendingAccount ? null : mode === 'signup' ? <SignUpForm /> : <PasswordLoginForm />
         ) : pending ? (
           <form onSubmit={verify} className="mt-6 flex flex-col gap-4" noValidate>
             <p className="font-semibold">

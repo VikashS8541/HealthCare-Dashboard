@@ -30,6 +30,8 @@ import { useToast } from '@/hooks/useToast'
 import { downloadCsv, toCsv } from '@/utils/csv'
 import { addDaysIso, daysBetween, formatDate } from '@/utils/date'
 import { pluralize } from '@/utils/format'
+import { isAppwrite } from '@/services/dataSource'
+import AccountApprovals from '../components/AccountApprovals'
 import RoleForm from '../components/RoleForm'
 
 const EVENT_FILTERS = [
@@ -145,6 +147,8 @@ export default function AccessPage() {
           <StatTile label="Pending requests" value={pending.length} bar={{ pct: summary.pct ? 100 - summary.pct : 0, tone: 'warning' }} note={oldest ? `Oldest waiting ${waitingFor(oldest.createdAt)}` : 'Nothing waiting'} />
           <StatTile label="Denied attempts, 30 days" value={denied30} bar={{ pct: Math.min(100, denied30 * 4), tone: 'danger' }} note="All logged" />
         </div>
+
+        {isAppwrite && canManage && <AccountApprovals />}
 
         <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[1fr_340px]">
           <Card className="flex min-w-0 flex-col gap-3">
